@@ -1,6 +1,6 @@
 # ailytik 計畫
 
-狀態：草案，尚未開始實作。決定與理由見 [decisions.md](decisions.md)。
+狀態：階段 0 已實作並通過自動驗收，等待人工驗收。決定與理由見 [decisions.md](decisions.md)。
 
 ## 1. 第一版的成功標準
 

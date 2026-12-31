@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --line: light-dark(#d5dae1, #39414d); --muted: light-dark(#59636f, #9aa5b1); --accent: light-dark(#0b6e63, #4fc3b3); --bad: light-dark(#b3261e, #ff8a80); font: 16px/1.5 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: light-dark(#f5f7f9, #14181d); }
+header { display: flex; gap: 1rem; align-items: center; padding: .75rem 1.5rem; border-bottom: 1px solid var(--line); }
+header strong { margin-right: auto; }
+main { max-width: 60rem; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.25rem; }
+main.narrow { max-width: 28rem; }
+section { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: .5rem; background: light-dark(#fff, #1b2027); }
+h1, h2 { margin: 0 0 .5rem; line-height: 1.2; }
+h2 { font-size: 1.125rem; }
+.hint, small { color: var(--muted); }
+.hint { margin: 0 0 1rem; }
+form { display: grid; gap: .75rem; }
+form.inline, .buttons { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+label { display: grid; gap: .25rem; font-size: .875rem; }
+input, select, button { font: inherit; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .375rem; }
+button { cursor: pointer; color: light-dark(#fff, #0d1512); background: var(--accent); border-color: transparent; }
+button.quiet { color: inherit; background: none; border-color: var(--line); }
+button:disabled { opacity: .6; cursor: progress; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+li > :first-child { margin-right: auto; }
+.tag { font-size: .8125rem; color: var(--muted); }
+.tag.connected, .tag.succeeded { color: var(--accent); }
+.tag.failed, [role=alert] { color: var(--bad); }
+pre { padding: .75rem; border: 1px solid var(--line); border-radius: .375rem; white-space: pre-wrap; overflow-wrap: anywhere; }

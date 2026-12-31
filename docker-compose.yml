@@ -1,0 +1,82 @@
+# Run ./install.sh once first: it creates .env and secrets/ailytik.key.
+name: ailytik
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ailytik
+      POSTGRES_USER: ailytik_owner
+      POSTGRES_PASSWORD: ${AILYTIK_OWNER_DB_PASSWORD:?run ./install.sh first}
+    volumes: [postgres:/var/lib/postgresql/data]
+    networks: [control]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, ailytik_owner, -d, ailytik]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Runs once per start. The only service with the database owner's password.
+  migrate:
+    build: .
+    image: ailytik-main
+    command: [ailytik, migrate]
+    environment:
+      AILYTIK_OWNER_DATABASE_URL: postgresql://ailytik_owner:${AILYTIK_OWNER_DB_PASSWORD}@postgres/ailytik
+      AILYTIK_APP_DB_PASSWORD: ${AILYTIK_APP_DB_PASSWORD}
+      AILYTIK_DEPLOYER_DB_PASSWORD: ${AILYTIK_DEPLOYER_DB_PASSWORD}
+    networks: [control]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  main:
+    image: ailytik-main
+    user: ${AILYTIK_UID}:${AILYTIK_GID}
+    environment:
+      AILYTIK_DATABASE_URL: postgresql://ailytik_app:${AILYTIK_APP_DB_PASSWORD}@postgres/ailytik
+      AILYTIK_KEY_FILE: /run/secrets/ailytik_key
+      AILYTIK_PUBLIC_URL: ${AILYTIK_PUBLIC_URL}
+    secrets: [ailytik_key]
+    # Only this computer by default. Put a TLS proxy in front before opening it to others.
+    ports: ["${AILYTIK_BIND:-127.0.0.1:8080}:8000"]
+    networks: [default, control, apps]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 5s
+      retries: 12
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  # The only service that can control Docker. It opens no port and takes jobs from Postgres.
+  deployer:
+    build: ./deployer
+    image: ailytik-deployer
+    environment:
+      AILYTIK_DATABASE_URL: postgresql://ailytik_deployer:${AILYTIK_DEPLOYER_DB_PASSWORD}@postgres/ailytik
+      AILYTIK_APPS_NETWORK: ${AILYTIK_APPS_NETWORK:-ailytik_apps}
+    volumes: [/var/run/docker.sock:/var/run/docker.sock]
+    networks: [control]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+networks:
+  default:
+  control: { internal: true }
+  # Application containers. No route to Postgres, the deployer or the internet.
+  apps: { name: "${AILYTIK_APPS_NETWORK:-ailytik_apps}", internal: true }
+
+volumes:
+  postgres:
+
+secrets:
+  ailytik_key: { file: "${AILYTIK_KEY_PATH:-./secrets/ailytik.key}" }

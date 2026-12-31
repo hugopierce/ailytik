@@ -1,0 +1,28 @@
+[project]
+name = "ailytik"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi~=0.170.8",
+  "uvicorn~=0.58.0",
+  "mcp~=2.4.1",
+  "psycopg[binary,pool]~=3.3.11",
+  "cryptography~=51.0",
+  "argon2-cffi~=25.1",
+]
+
+[project.scripts]
+ailytik = "ailytik.cli:main"
+
+[dependency-groups]
+dev = ["pytest~=9.2", "httpx~=0.29.0", "pixeltable-pgserver~=0.7.2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ailytik"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

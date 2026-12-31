@@ -1,0 +1,73 @@
+{
+  "signIn": { "title": "Sign in", "email": "Email", "password": "Password", "submit": "Sign in" },
+  "nav": { "signOut": "Sign out" },
+  "common": { "loading": "Loading…", "never": "Never", "none": "Nothing here yet." },
+  "sources": {
+    "title": "Data sources",
+    "hint": "Ask your agent to connect a database. It gives you a one-time link where you enter the credentials.",
+    "status": { "awaiting_credentials": "Waiting for credentials", "connected": "Connected" }
+  },
+  "tokens": {
+    "title": "Agent access",
+    "hint": "Create a token for each agent. It acts as you, and stops working when you revoke it.",
+    "name": "Token name",
+    "create": "Create token",
+    "created": "Copy this now. The token is not shown again.",
+    "lastUsed": "Last used: {{at}}",
+    "expires": "Expires: {{at}}",
+    "revoke": "Revoke"
+  },
+  "sample": {
+    "title": "Deployment check",
+    "hint": "Starts a fixed sample container through the deployment service, to confirm that it works.",
+    "deploy": "Start sample",
+    "stop": "Stop sample"
+  },
+  "jobs": {
+    "action": { "deploy": "Start", "stop": "Stop" },
+    "status": { "pending": "Waiting", "running": "Running", "succeeded": "Succeeded", "failed": "Failed" }
+  },
+  "users": {
+    "title": "Users",
+    "email": "Email",
+    "password": "Initial password",
+    "role": "Role",
+    "roles": { "admin": "Administrator", "member": "Member" },
+    "create": "Add user"
+  },
+  "audit": { "title": "Recent activity", "system": "System" },
+  "connect": {
+    "title": "Connect {{name}}",
+    "hint": "Your agent cannot see what you enter here. Use a read-only database account.",
+    "host": "Host",
+    "port": "Port",
+    "database": "Database",
+    "user": "User",
+    "password": "Password",
+    "sslmode": "Encryption",
+    "sslmodes": {
+      "prefer": "Use if available",
+      "require": "Required",
+      "verify-full": "Required, and verify the server",
+      "disable": "Off"
+    },
+    "submit": "Test and save",
+    "testing": "Testing the connection…",
+    "done": "{{name}} is connected. You can close this page and return to your agent."
+  },
+  "errors": {
+    "unknown": "Something went wrong. Try again.",
+    "admin_required": "Only an administrator can do this.",
+    "connection_failed": "Could not connect to the database: {{detail}}",
+    "email_taken": "A user with this email already exists.",
+    "invalid_email": "Enter a valid email address.",
+    "invalid_input": "Check these fields: {{fields}}",
+    "invalid_login": "The email or password is not correct.",
+    "link_invalid": "This link has expired or was already used. Ask your agent for a new one.",
+    "no_membership": "This account does not belong to an organization.",
+    "not_signed_in": "Sign in to continue.",
+    "password_too_short": "Use at least {{min}} characters for the password.",
+    "too_many_attempts": "Too many failed sign-ins. Try again in {{minutes}} minutes.",
+    "wrong_origin": "Open ailytik at {{expected}}."
+  }
+}
